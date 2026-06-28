@@ -1,10 +1,10 @@
 # Word Predictor Using LSTM
 
-A next-word prediction model built with PyTorch, using an LSTM (Long Short-Term Memory) network trained on a domain-specific FAQ document.
+A next-word prediction model built with PyTorch, using an LSTM (Long Short-Term Memory).
 
 ## Overview
 
-This project implements a character-level next-word predictor that learns sequential patterns in text and predicts the most likely next word given an input sequence. The model is trained on a CampusX Data Science Mentorship Program FAQ document, making it particularly useful for autocompleting queries related to that domain.
+This project implements a character-level next-word predictor that learns sequential patterns in text and predicts the most likely next word given an input sequence. 
 
 ## Architecture
 
@@ -27,14 +27,7 @@ The model uses the **final hidden state** of the LSTM to predict the next word, 
 - **NumPy** — numerical utilities
 - **Python** — `collections.Counter` for vocabulary construction
 
-## Dataset
 
-The training corpus is a plain-text FAQ document covering topics like:
-- Course fees, duration, and syllabus
-- Registration and payment queries
-- Certificate and placement assistance details
-
-The text is tokenized, converted to integer indices, and N-gram sequences of increasing length are generated from each sentence to form the training set.
 
 ## Data Pipeline
 
@@ -74,22 +67,6 @@ accuracy = calculate_accuracy(model, dataloader, device)
 print(f"Model Accuracy: {accuracy:.2f}%")
 ```
 
-## Project Structure
 
-```
-Word_Predictor_Using_LSTM.ipynb   # Main notebook (training + inference)
-```
 
-## Limitations
 
-- The model is trained on a small, domain-specific corpus — it will not generalize well to arbitrary text.
-- The padding length (61) is hardcoded in the `prediction` function and must match the max sequence length in the training data.
-- No beam search or top-k sampling — only the argmax prediction is returned.
-
-## Potential Improvements
-
-- Train on a larger and more diverse corpus for general-purpose prediction
-- Add top-k / nucleus sampling for diverse predictions
-- Replace fixed padding length with dynamic computation at inference time
-- Save and load model weights with `torch.save` / `torch.load`
-- Extend to multi-word prediction via autoregressive decoding
